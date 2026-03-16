@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEBESITA BRR</title>
+
+    <style>
+        body {
+            .boton-brr {
+    background: linear-gradient(45deg, #ff0055, #00dbde);
+    border: none;
+    color: white;
+    padding: 15px 30px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0px 5px 15px rgba(255, 0, 85, 0.4);
+
+    /* ESTO ES LO QUE LO MUEVE A LA ESQUINA */
+    position: relative;   /* Lo deja fijo en la pantalla */
+    bottom: 15px;      /* 20 pixeles desde abajo */
+    right: 12px;       /* 20 pixeles desde la derecha */
+}
+            background-color: #121212; /* Fondo negro oscuro */
+            color: white;              /* Letra blanca */
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        h1 {
+            color: #ff0055; /* Color rosa neón para el título */
+            font-size: 50px;
+            text-transform: uppercase;
+        }
+
+        p {
+            color: #00dbde; /* Un celeste brillante para el texto de abajo */
+            font-size: 20px;
+        }    
+          #videoFondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;    /* 100% del ancho de la ventana */
+    height: 100vh;   /* 100% del alto de la ventana */
+    z-index: -1;     /* Para que se quede atrás del texto */
+    object-fit: cover; /* Esto hace que el video llene todo sin deformarse */
+}
+    </style>
+</head>
+<body>
+         <video autoplay muted loop id="videoFondo">
+            <source src="xd.mp4" type="video/mp4">
+         </video>
+<audio id="miAudio">
+    <source src="audio.mp3" type="audio/mpeg">
+    Tu navegador no soporta el audio.
+</audio>
+<h1>HOLA WE</h1>
+<p>Bienvenido a la página de Victor OZUNA Brr</p>
+<button class="boton-brr" onclick="reproducir()">TOCAMELA 😘</button>
+<video id="videoSorpresa" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1000; background: black; object-fit: contain;">
+    <source src="hh.mp4" type="video/mp4">
+</video>
+
+<script>
+function reproducir() {
+    // Toca el audio que ya tenías
+    var audio = document.getElementById("miAudio");
+    audio.play();
+
+    // Activa el video sorpresa
+    var vid = document.getElementById("videoSorpresa");
+    vid.style.display = "block"; // Lo muestra
+    vid.muted = false;           // Por si las dudas le quita el silencio
+    vid.play().catch(function(error) {
+        console.log("El navegador bloqueó el video: ", error);
+    });
+
+    // Se quita solo al terminar
+    vid.onended = function() {
+        vid.style.display = "none";
+    };
+}
+</script>
+</body>
+</html>
